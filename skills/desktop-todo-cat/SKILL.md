@@ -1,7 +1,6 @@
 ---
 name: desktop-todo-cat
 description: Build and install a macOS desktop todo widget with a pixel-cat companion that syncs bidirectionally with Apple Calendar. This skill should be used when the user asks to install, set up, or rebuild the "desktop todo cat" / "待办小猫" / "桌面待办" app on a Mac, or mentions wanting a floating desktop todo panel synced with Apple Calendar. It compiles bundled Swift sources into a .app and launches it. Requires macOS with a Swift compiler.
-agent_created: true
 ---
 
 # Desktop Todo Cat — installer

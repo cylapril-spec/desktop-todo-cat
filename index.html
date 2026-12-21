@@ -172,15 +172,20 @@
   .install-hero-copy h3 { font-size: 19px; letter-spacing: -.4px; }
   .install-hero-copy p { color: var(--muted); font-size: 13.5px; margin-top: 4px; }
 
-  .how-cols { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
-  .how-card { border: 1px solid var(--line); border-radius: 20px; padding: 24px; background: #fff; }
-  .how-card h4 { font-size: 15px; margin-bottom: 8px; }
-  .how-card p { color: var(--muted); font-size: 13.5px; }
   code {
     background: var(--cream-deep); border: 1px solid var(--line); border-radius: 7px;
     padding: 2px 7px; font-size: 12.5px; font-family: "SF Mono", Menlo, monospace;
   }
 
+  /* ---------- agent skills ---------- */
+  .agent-title { font-size: 19px; font-weight: 800; letter-spacing: -.4px; margin: 40px 0 6px; }
+  .agent-sub { color: var(--muted); font-size: 14px; max-width: 760px; }
+  .agent-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 22px; }
+  .agent-card { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 20px; }
+  .agent-card .a-name { font-size: 14px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+  .agent-card .a-name i { width: 9px; height: 9px; border-radius: 3px; background: var(--pink); display: inline-block; }
+  .agent-card code { display: inline-block; margin-top: 10px; word-break: break-all; }
+  .agent-card .a-hint { color: var(--muted); font-size: 12.5px; margin-top: 8px; }
   /* ---------- footer ---------- */
   footer { padding: 56px 0 40px; border-top: 1px solid var(--line); }
   .foot { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 18px; }
@@ -190,7 +195,7 @@
 
   @media (max-width: 820px) {
     .hero-grid, .show-grid { grid-template-columns: 1fr; gap: 40px; }
-    .features, .how-cols { grid-template-columns: 1fr; }
+    .features, .agent-grid { grid-template-columns: 1fr; }
     .moods { margin-left: 0; justify-content: flex-start; }
     .mascot .wrap { flex-wrap: wrap; }
     .nav-links { display: none; }
@@ -220,6 +225,7 @@
       <a href="#features">功能</a>
       <a href="#showcase">界面</a>
       <a href="#how">使用</a>
+      <a href="#agents">AI 安装</a>
     </div>
     <a class="nav-cta" href="#how">开始使用 ↓</a>
   </div>
@@ -332,23 +338,44 @@
     <div class="install-hero">
       <div class="install-hero-ico">🐱</div>
       <div class="install-hero-copy">
-        <h3>用 WorkBuddy 一句话安装</h3>
-        <p>下载下方的 Skill，装进 WorkBuddy 后，对它说「安装桌面待办小猫」，它会自动把源码编译成应用并装好。</p>
+        <h3>让 AI 帮你装好</h3>
+        <p>Skill 包遵循 Agent Skills 开放标准，Claude Code、Codex、Cursor、WorkBuddy 等都能识别。放进对应目录后说一句「安装桌面待办小猫」，它会自动用内置源码编译并启动应用。</p>
       </div>
       <a class="btn btn-primary" href="#" onclick="return WBDownload('skill')">⬇ 下载 Skill 包</a>
     </div>
-    <div class="how-cols">
-      <div class="how-card">
-        <h4>① 打开应用</h4>
-        <p>双击 <code>WorkBuddyTodo.app</code> 运行。首次会请求日历权限，点「好」即可。</p>
+
+    <div id="agents" class="agent-title">一个 Skill，多个 AI 都能用</div>
+    <p class="agent-sub">把解压后的 <code>desktop-todo-cat/</code> 整个目录放进你所用工具的 skills 目录即可。SKILL.md 只用标准的 <code>name</code>/<code>description</code>，脚本和源码也不绑定任何特定 AI；<code>~/.agents/skills/</code> 是多数工具共用的通用目录。</p>
+    <div class="agent-grid">
+      <div class="agent-card">
+        <div class="a-name"><i></i>Claude Code</div>
+        <code>~/.claude/skills/</code>
+        <div class="a-hint">用 <code>/desktop-todo-cat</code> 调用</div>
       </div>
-      <div class="how-card">
-        <h4>② 唤起与收起</h4>
-        <p>点菜单栏的「🐱 待办」可显示/隐藏；在标题 <code>Today</code> 上双击可收起面板。</p>
+      <div class="agent-card">
+        <div class="a-name"><i></i>OpenAI Codex</div>
+        <code>~/.agents/skills/</code>
+        <div class="a-hint">用 <code>$desktop-todo-cat</code> 提及</div>
       </div>
-      <div class="how-card">
-        <h4>③ 快捷添加</h4>
-        <p>浏览器打开 <code>workbuddy-todo://add?title=买牛奶</code> 可直接新增一条待办。</p>
+      <div class="agent-card">
+        <div class="a-name"><i></i>Cursor</div>
+        <code>~/.cursor/skills/</code>
+        <div class="a-hint">也读 <code>~/.agents/skills/</code></div>
+      </div>
+      <div class="agent-card">
+        <div class="a-name"><i></i>Copilot / VS Code</div>
+        <code>~/.copilot/skills/</code>
+        <div class="a-hint">项目级可用 <code>.github/skills/</code></div>
+      </div>
+      <div class="agent-card">
+        <div class="a-name"><i></i>Gemini CLI</div>
+        <code>~/.gemini/skills/</code>
+        <div class="a-hint">也读 <code>~/.agents/skills/</code></div>
+      </div>
+      <div class="agent-card">
+        <div class="a-name"><i></i>WorkBuddy</div>
+        <code>~/.workbuddy/skills/</code>
+        <div class="a-hint">说「安装桌面待办小猫」</div>
       </div>
     </div>
     <div style="text-align:center;margin-top:38px">

@@ -18,18 +18,37 @@
 
 ## 🚀 安装
 
-### 方式一：用 WorkBuddy Skill 一句话安装（推荐）
+### 方式一：用 Agent Skills 让 AI 帮你装（推荐）
 
-1. 在[介绍页](https://cylapril-spec.github.io/desktop-todo-cat/)点「⬇ 下载 Skill 包」，或直接把本仓库的 [`skills/desktop-todo-cat/`](skills/desktop-todo-cat/) 目录放进 `~/.workbuddy/skills/`。
-2. 重启 WorkBuddy，对它说：**「安装桌面待办小猫」**。
+这个 Skill 遵循 [Agent Skills 开放标准](https://agentskills.io)，`SKILL.md` 只使用标准的 `name`/`description` 字段，脚本与源码也不绑定任何特定 AI。在[介绍页](https://cylapril-spec.github.io/desktop-todo-cat/)点「⬇ 下载 Skill 包」，或直接把本仓库的 [`skills/desktop-todo-cat/`](skills/desktop-todo-cat/) 整个目录放进你所用工具的 skills 目录：
 
-它会用内置源码在本机编译出 `.app`，装到「应用程序」并启动。要求 macOS 13+ 且已安装 Swift 编译器（`xcode-select --install`）。
+| 工具 | 用户级 skills 目录 | 触发方式 |
+| --- | --- | --- |
+| Claude Code | `~/.claude/skills/` | `/desktop-todo-cat` |
+| OpenAI Codex | `~/.agents/skills/` | `$desktop-todo-cat` |
+| Cursor | `~/.cursor/skills/`（也读 `~/.agents/skills/`） | `/desktop-todo-cat` |
+| GitHub Copilot / VS Code | `~/.copilot/skills/`（项目级 `.github/skills/`） | 自然语言 |
+| Gemini CLI | `~/.gemini/skills/`（也读 `~/.agents/skills/`） | 自然语言 |
+| WorkBuddy | `~/.workbuddy/skills/` | 说「安装桌面待办小猫」 |
 
-### 方式二：直接下载应用
+`~/.agents/skills/` 是多数工具共用的目录，Claude Code 可软链过去。放好后重启工具，说一句「安装桌面待办小猫」，AI 会用内置源码在本机编译出 `.app`、装到「应用程序」并启动。要求 macOS 13+ 且已安装 Swift 编译器（`xcode-select --install`）。
+
+### 方式二：直接跑安装脚本（最通用）
+
+不装 Skill 也可以。任何能执行终端命令的 AI，或你自己在终端里：
+
+```bash
+cd skills/desktop-todo-cat
+bash scripts/install.sh
+```
+
+脚本依次做环境检查 → 编译 → 安装 → 启动，目标目录默认是 `/Applications`，也可作为参数传入（例如 `bash scripts/install.sh "$HOME/Applications"`）。
+
+### 方式三：直接下载应用
 
 在介绍页点「⬇ 下载 WorkBuddyTodo.app」，解压后把 `WorkBuddyTodo.app` 拖到「应用程序」，双击运行。首次请在系统弹窗中允许日历权限。
 
-### 方式三：从源码构建
+### 方式四：从源码构建
 
 要求 macOS 13+、Swift 5.8+：
 
@@ -48,7 +67,7 @@ open WorkBuddyTodo.app
 │   └── bundles.js                # 自包含资源（展示图 + 两个 zip 的 base64）
 ├── restore-assets.sh             # 可选：从 bundles.js 还原二进制文件
 ├── skills/
-│   └── desktop-todo-cat/         # Skill 源码（可直接安装）
+│   └── desktop-todo-cat/         # Skill 源码（Agent Skills 开放标准，可直接安装）
 │       ├── SKILL.md
 │       ├── scripts/install.sh
 │       └── assets/app/           # Swift 源码 + plist + build.sh
